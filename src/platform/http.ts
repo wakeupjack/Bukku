@@ -106,6 +106,12 @@ export async function downloadBinaryBlob(
     throw new Error(`HTTP ${response.status} while downloading ${url}`);
   }
 
+  const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+  if (contentType.includes('text/html')) {
+    void response.body?.cancel().catch(() => {});
+    throw new Error(`Expected EPUB binary but received HTML for ${url}`);
+  }
+
   const totalHeader = response.headers.get('content-length');
   const totalBytes = totalHeader ? Number.parseInt(totalHeader, 10) : 0;
 

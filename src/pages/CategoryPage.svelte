@@ -39,10 +39,13 @@
   let loading = $state<boolean>(true);
   let loadingMore = $state<boolean>(false);
   let error = $state<string | null>(null);
+  let loadedLanguage = $state<string | null>(null);
   let activeRequestId = 0;
 
   async function loadPage(page = 1, append = false, bypassCache = false): Promise<void> {
     const reqId = ++activeRequestId;
+    const lang = settingsStore.bookLanguage;
+    loadedLanguage = lang;
     if (append) {
       loadingMore = true;
     } else {
@@ -55,7 +58,7 @@
       const res = await catalogService.queryBooks(
         {
           topic,
-          language: settingsStore.bookLanguage,
+          language: lang,
           sort: 'popular',
           page
         },
@@ -87,10 +90,19 @@
     void loadPage(1, false, false);
   });
 
+  $effect(() => {
+    const lang = settingsStore.bookLanguage;
+    if (loadedLanguage !== null && loadedLanguage !== lang) {
+      nextPage = null;
+      void loadPage(1, false, false);
+    }
+  });
+
   function selectCategory(nextSlug: string): void {
     if (nextSlug === activeSlug) return;
     activeSlug = nextSlug;
     nextPage = null;
+    setPageTitle(pageTitle);
     void loadPage(1, false, false);
   }
 

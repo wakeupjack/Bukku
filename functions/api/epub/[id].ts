@@ -55,7 +55,8 @@ export async function onRequestGet(context: PagesFunctionContext): Promise<Respo
           'User-Agent': APP_USER_AGENT,
           Accept: 'application/epub+zip, application/octet-stream'
         },
-        redirect: 'follow'
+        redirect: 'follow',
+        signal: AbortSignal.timeout(20000)
       });
       if (!upstream.ok) continue;
 

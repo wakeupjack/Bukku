@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { App as CapApp } from '@capacitor/app';
-  import { App, Link, Toolbar, ToolbarPane, View, Views, f7 } from 'framework7-svelte';
+  import { App, Link, Toolbar, ToolbarPane, View, Views, f7, f7ready } from 'framework7-svelte';
   import OnboardingModal from '$lib/components/OnboardingModal.svelte';
   import { t } from '$lib/i18n/index.svelte';
   import { isNativePlatform } from '$lib/platform/device';
@@ -21,6 +21,42 @@
 
   onMount(() => {
     void libraryStore.refresh();
+
+    const releaseFocusAndInert = (el: HTMLElement | null | undefined, inert: boolean) => {
+      if (!el) return;
+      if (
+        inert &&
+        document.activeElement instanceof HTMLElement &&
+        el.contains(document.activeElement)
+      ) {
+        document.activeElement.blur();
+      }
+      el.inert = inert;
+    };
+
+    let removeF7Listeners: (() => void) | undefined;
+    f7ready((app) => {
+      document.querySelectorAll<HTMLElement>('.view.tab:not(.tab-active)').forEach((tab) => {
+        tab.inert = true;
+      });
+
+      const onPageBeforeOut = (page: { el?: HTMLElement }) => releaseFocusAndInert(page?.el, true);
+      const onPageBeforeIn = (page: { el?: HTMLElement }) => releaseFocusAndInert(page?.el, false);
+      const onTabHide = (tabEl: HTMLElement) => releaseFocusAndInert(tabEl, true);
+      const onTabShow = (tabEl: HTMLElement) => releaseFocusAndInert(tabEl, false);
+
+      app.on('pageBeforeOut', onPageBeforeOut);
+      app.on('pageBeforeIn', onPageBeforeIn);
+      app.on('tabHide', onTabHide);
+      app.on('tabShow', onTabShow);
+
+      removeF7Listeners = () => {
+        app.off('pageBeforeOut', onPageBeforeOut);
+        app.off('pageBeforeIn', onPageBeforeIn);
+        app.off('tabHide', onTabHide);
+        app.off('tabShow', onTabShow);
+      };
+    });
 
     const handlePopState = () => {
       if (readerStore.isOpen) {
@@ -51,6 +87,7 @@
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
+      removeF7Listeners?.();
       removeBackListener?.();
     };
   });

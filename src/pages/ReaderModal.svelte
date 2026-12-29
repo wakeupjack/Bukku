@@ -182,6 +182,14 @@
   }
 
   function setChrome(visible: boolean): void {
+    if (
+      !visible &&
+      typeof document !== 'undefined' &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement.closest('.reader-bar')
+    ) {
+      document.activeElement.blur();
+    }
     chromeVisible = visible;
     if (isNativePlatform()) {
       void (visible ? SystemBars.show() : SystemBars.hide()).catch(() => {});
@@ -449,7 +457,10 @@
   style:--r-link={palette.link}
 >
   <!-- Top Bar -->
-  <header class={['reader-bar', 'reader-top-bar', !chromeVisible && 'is-hidden']}>
+  <header
+    class={['reader-bar', 'reader-top-bar', !chromeVisible && 'is-hidden']}
+    inert={!chromeVisible}
+  >
     <button
       type="button"
       class="reader-icon-btn bukku-touch-target"
@@ -531,7 +542,10 @@
   </div>
 
   <!-- Bottom Bar (vertical scroll scrubber only — no sideways page buttons) -->
-  <footer class={['reader-bar', 'reader-bottom-bar', !chromeVisible && 'is-hidden']}>
+  <footer
+    class={['reader-bar', 'reader-bottom-bar', !chromeVisible && 'is-hidden']}
+    inert={!chromeVisible}
+  >
     <div class="reader-scrubber">
       <label for="reader-progress-range" class="visually-hidden">
         {percentDisplay}%
