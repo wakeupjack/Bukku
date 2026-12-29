@@ -4,6 +4,7 @@ import {
   assertValidEpubBlob,
   canDownloadDirectly,
   FINISHED_FRACTION_THRESHOLD,
+  resolveDownloadCandidates,
   resolveDownloadUrl
 } from '$lib/services/download';
 import { formatBytes } from '$lib/platform/device';
@@ -52,10 +53,14 @@ describe('Download Resolution, EPUB Validation & Formatting', () => {
     copyright: false
   };
 
-  it('allows direct web download when bundledEpubPath is present', () => {
+  it('allows direct web download when bundledEpubPath is present and falls back to proxy', () => {
     const curated: Book = { ...baseBook, bundledEpubPath: './collection/pg1342.epub' };
     expect(canDownloadDirectly(curated)).toBe(true);
     expect(resolveDownloadUrl(curated)).toBe('./collection/pg1342.epub');
+    expect(resolveDownloadCandidates(curated)).toEqual([
+      './collection/pg1342.epub',
+      '/api/epub/1342'
+    ]);
   });
 
   it('falls back to the web EPUB CORS proxy for non-curated Gutenberg books', () => {

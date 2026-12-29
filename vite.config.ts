@@ -114,7 +114,7 @@ function gutenbergEpubProxyPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: './',
+  base: isAndroid ? './' : '/',
   plugins: [
     gutenbergEpubProxyPlugin(),
     svelte(),

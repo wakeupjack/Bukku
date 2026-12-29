@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Bukku — Modern open-source public-domain e-book reader for Android & Web",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -16,7 +19,9 @@
     "format": "prettier --write \"src/**/*.{ts,svelte,css,json}\"",
     "collection:build": "node ./scripts/build-collection.mjs",
     "cap:sync": "cap sync android",
-    "cap:open": "cap open android"
+    "cap:open": "cap open android",
+    "pages:dev": "npx wrangler pages dev dist",
+    "pages:deploy": "npm run build && npx wrangler pages deploy dist"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

@@ -51,11 +51,26 @@ export function canDownloadDirectly(book: Book, proxyTemplate?: string): boolean
   return false;
 }
 
+export function resolveDownloadCandidates(book: Book, proxyTemplate?: string): string[] {
+  const candidates: string[] = [];
+  const pushUnique = (url?: string) => {
+    if (url && !candidates.includes(url)) {
+      candidates.push(url);
+    }
+  };
+
+  pushUnique(book.bundledEpubPath);
+  if (isNativePlatform()) {
+    pushUnique(book.epubUrl);
+  }
+  if (book.gutenbergId) {
+    pushUnique(resolveWebProxyUrl(book.gutenbergId, proxyTemplate));
+  }
+  return candidates;
+}
+
 export function resolveDownloadUrl(book: Book, proxyTemplate?: string): string | undefined {
-  if (book.bundledEpubPath) return book.bundledEpubPath;
-  if (isNativePlatform() && book.epubUrl) return book.epubUrl;
-  if (book.gutenbergId) return resolveWebProxyUrl(book.gutenbergId, proxyTemplate);
-  return undefined;
+  return resolveDownloadCandidates(book, proxyTemplate)[0];
 }
 
 async function readHeaderBytes(blob: Blob, count = 4): Promise<Uint8Array> {
@@ -89,14 +104,26 @@ export async function downloadAndStoreBook(
   onProgress?: (fraction: number) => void,
   signal?: AbortSignal
 ): Promise<Blob> {
-  const url = resolveDownloadUrl(book);
-  if (!url) {
+  const candidates = resolveDownloadCandidates(book);
+  if (candidates.length === 0) {
     throw new Error('Direct EPUB download requires curated edition on Web or native Android app.');
   }
 
-  const blob = await downloadBinaryBlob(url, onProgress, signal);
-  await assertValidEpubBlob(blob);
+  let lastError: unknown;
+  for (const url of candidates) {
+    try {
+      const blob = await downloadBinaryBlob(url, onProgress, signal);
+      await assertValidEpubBlob(blob);
 
-  await libraryRepo.saveBookWithFile(book, blob, 'application/epub+zip');
-  return blob;
+      await libraryRepo.saveBookWithFile(book, blob, 'application/epub+zip');
+      return blob;
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      lastError = err;
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error('Unable to download EPUB from any available source.');
 }

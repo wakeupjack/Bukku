@@ -76,6 +76,32 @@ npm run build:android
 npm run cap:open
 ```
 
+## Deploy to Cloudflare Pages
+
+### Git Integration (Recommended)
+
+1. Push this repository to GitHub.
+2. In the **Cloudflare Dashboard**, go to **Workers & Pages → Create → Pages → Connect to Git**.
+3. Use these build settings:
+   - **Framework preset:** `None`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Root directory:** `/`
+
+Node.js **22** is auto-detected from [`.node-version`](./.node-version), security and cache headers are applied from [`public/_headers`](./public/_headers), and the `/api/epub/:id` CORS proxy Function is auto-deployed from [`functions/api/epub/[id].ts`](./functions/api/epub/%5Bid%5D.ts).
+
+> Note: Curated `.epub` binaries under `public/collection/` are gitignored. When not bundled in `dist/`, curated books automatically fall back to the `/api/epub/:id` proxy.
+
+### Wrangler CLI
+
+```bash
+# Preview the production build and Functions locally
+npm run build && npm run pages:dev
+
+# Deploy directly to Cloudflare Pages
+npm run pages:deploy
+```
+
 ## Web EPUB Proxy (CORS)
 
 Project Gutenberg servers do not send browser CORS headers by default. To support reading non-curated Project Gutenberg books directly in the browser, Bukku provides a minimal proxy at `/api/epub/:id` that strictly validates numeric Gutenberg IDs:
