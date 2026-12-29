@@ -1,71 +1,95 @@
-# Bukku v2
+# Bukku
 
-Aplikasi baca e-book domain publik modern yang utamakan luring (*offline-first*), berjalan di **Android (Capacitor)** dan **Web (PWA)** tanpa backend.
+> Offline-first public-domain EPUB reader for **Web PWA** and **Android** — browse, download, and read thousands of free classic books with a clean, distraction-free vertical-scroll experience.
 
-## Fitur Utama
+![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Framework7 v9](https://img.shields.io/badge/Framework7-9-EE350F?logo=framework7&logoColor=white)
+![Capacitor 9](https://img.shields.io/badge/Capacitor-9-119EFF?logo=capacitor&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-- **Katalog Sumber Terbuka Legal:** Terhubung ke [Gutendex](https://gutendex.com) (katalog ~75.000 buku [Project Gutenberg](https://www.gutenberg.org) bebas hak cipta), koleksi kurasi siap baca di browser, serta pengayaan metadata dari [Open Library](https://openlibrary.org).
-- **Pembaca EPUB Modern (`foliate-js`):** Mode halaman (*paginated*) maupun gulir vertikal (*scrolled*), 4 tema kertas (*Terang*, *Sepia*, *Gelap*, *AMOLED*), 4 jenis huruf, pengatur ukuran/spasi/margin, daftar isi (TOC), markah (*bookmarks*), dan simpan progres halaman otomatis (CFI).
-- **Offline-First & Privasi Penuh:** File EPUB, progres baca, markah, dan cache katalog tersimpan 100% lokal di perangkat via IndexedDB (`Dexie`). Mendukung impor berkas `.epub` lokal langsung dari perangkat.
-- **UI/UX Modern:** Framework7 v9 + Svelte 5 (runes), tema Terang/Gelap/Sistem otomatis bebas FOUC, antarmuka dua bahasa (Indonesia & Inggris), dan aksesibilitas penuh (fokus keyboard, kontras AA, zoom diizinkan, dukungan `prefers-reduced-motion`).
+## Features
 
-## Arsitektur Singkat
+- **Free & Legal Public-Domain Catalog:** Connects to [Gutendex](https://gutendex.com) (~75,000 copyright-free [Project Gutenberg](https://www.gutenberg.org) books), ships a curated offline-ready starter collection, and enriches metadata via [Open Library](https://openlibrary.org).
+- **Modern EPUB Reader (`foliate-js`):** Smooth vertical-scroll reading with 4 paper themes (_Light_, _Sepia_, _Dark_, _AMOLED_), 4 font families, adjustable text size/line-height/margins, Table of Contents, bookmarks, and automatic CFI reading-progress saving.
+- **Offline-First & Private by Design:** Downloaded EPUBs, reading progress, bookmarks, and catalog cache live 100% locally on your device via IndexedDB (`Dexie`). Also supports importing your own local `.epub` files.
+- **Responsive Editorial UI:** Built with Svelte 5 runes, Framework7 v9, Inter Variable typography, and Lucide icons — featuring a centered tablet shell (`768px`) on desktop browsers and a full-bleed mobile layout on phones and native Android. Includes FOUC-free Light/Dark/System themes, English & Indonesian UI, keyboard focus support, AA contrast, and `prefers-reduced-motion`.
+- **Direct In-Browser Reading (CORS Proxy):** Includes a lightweight numeric-ID proxy (`/api/epub/:id`) so Project Gutenberg books open directly in the web browser as well as on Android.
+
+## Tech Stack
+
+| Layer                | Technology                                                        |
+| -------------------- | ----------------------------------------------------------------- |
+| UI Framework         | Svelte 5 (runes) + Framework7 v9                                  |
+| Language & Build     | TypeScript 5.8 + Vite 8 + `vite-plugin-pwa`                       |
+| Mobile Runtime       | Capacitor 9 (Android)                                             |
+| Reader Engine        | `foliate-js` (MIT)                                                |
+| Local Storage        | Dexie 4 (IndexedDB)                                               |
+| Typography & Icons   | `@fontsource-variable/inter`, `lucide-svelte`, `framework7-icons` |
+| Testing & Formatting | Vitest, `jsdom`, `fake-indexeddb`, `svelte-check`, Prettier       |
+
+## Project Structure
 
 ```text
-src/
-├─ app/          # App.svelte, routes.ts, registrasi modul Framework7 v9
-├─ pages/        # Discover, Search, Category, BookDetail, Library, ReaderModal, Settings, Licenses
-├─ components/   # BookCard, CoverImage, ProgressRing, BookSkeleton, OnboardingModal, Empty/ErrorState
-├─ services/     # catalog.ts, download.ts, reader-style.ts
-├─ sources/      # gutendex.ts, curated.ts, openlibrary.ts, categories.ts, types.ts
-├─ platform/     # http.ts (CapacitorHttp di Android / fetch di Web), device.ts
-├─ db/           # dexie.ts (IndexedDB: books, files, progress, bookmarks, apiCache)
-├─ stores/       # settings.svelte.ts, library.svelte.ts, reader.svelte.ts
-├─ styles/       # tokens.css, app.css
-├─ i18n/         # id.json, en.json, index.svelte.ts
-└─ vendor/       # foliate-js (MIT)
+├── src/
+│   ├── app/          # App.svelte, routes.ts, Framework7 module registration
+│   ├── pages/        # Discover, Category, Search, BookDetail, Library, ReaderModal, Settings, Licenses
+│   ├── components/   # BookCard, CoverImage, ProgressRing, BookSkeleton, OnboardingModal, Empty/ErrorState
+│   ├── services/     # catalog.ts, download.ts, reader-style.ts
+│   ├── sources/      # gutendex.ts, curated.ts, openlibrary.ts, categories.ts, types.ts
+│   ├── platform/     # http.ts (CapacitorHttp on Android / fetch on Web), device.ts
+│   ├── db/           # dexie.ts (IndexedDB: books, files, progress, bookmarks, apiCache)
+│   ├── stores/       # settings.svelte.ts, library.svelte.ts, reader.svelte.ts
+│   ├── styles/       # tokens.css, app.css
+│   ├── i18n/         # en.json, id.json, index.svelte.ts
+│   └── vendor/       # foliate-js (MIT)
+├── functions/        # Cloudflare Pages Function (/api/epub/[id].ts)
+├── scripts/          # Curated collection builder (build-collection.mjs)
+├── android/          # Capacitor Android project
+└── tests/            # Vitest unit tests
 ```
 
-## Perintah Pengembangan
+## Getting Started
 
 ```bash
-# 1. Pasang dependensi
+# 1. Install dependencies
 npm install
 
-# 2. (Opsional) Bangun koleksi EPUB kurasi statis untuk versi Web
+# 2. (Optional) Build the curated static EPUB collection for Web
 npm run collection:build
-# Atau ambil 6 buku perdana saja:
+# Or fetch only the first 6 starter books:
 node ./scripts/build-collection.mjs --limit 6
 
-# 3. Jalankan server pengembangan Web
+# 3. Start the web development server
 npm run dev
 
-# 4. Typecheck & uji unit
+# 4. Run typecheck and unit tests
 npm run check
 npm test
 
-# 5. Build Web PWA produksi (output di dist/)
+# 5. Build production Web PWA (output in dist/)
 npm run build
 
-# 6. Build & sinkronisasi ke proyek Android Capacitor (android/)
+# 6. Build & sync to Android (Capacitor)
 npm run build:android
 npm run cap:open
 ```
 
-## Menambah Buku Kurasi Web
+## Web EPUB Proxy (CORS)
 
-Tambahkan ID Project Gutenberg (pilih karya penulis yang wafat sebelum 1955 agar berstatus domain publik luas) ke [`collection.config.json`](./collection.config.json), lalu jalankan `npm run collection:build`. Skrip secara otomatis menerapkan jeda sopan (≥ 2 detik) sesuai kebijakan robot Project Gutenberg dan memperbarui `public/collection/catalog.json`.
+Project Gutenberg servers do not send browser CORS headers by default. To support reading non-curated Project Gutenberg books directly in the browser, Bukku provides a minimal proxy at `/api/epub/:id` that strictly validates numeric Gutenberg IDs:
 
-## Proxy EPUB Web (CORS)
+- **Local Development & Preview:** Automatically enabled via Vite middleware in [`vite.config.ts`](./vite.config.ts).
+- **Cloudflare Pages (Production):** Ready out of the box via [`functions/api/epub/[id].ts`](./functions/api/epub/%5Bid%5D.ts).
+- **Other Static Hosts:** Set `VITE_EPUB_PROXY_URL` to your own proxy endpoint (see [`.env.example`](./.env.example)), or set `VITE_ENABLE_WEB_PROXY=false` to disable web proxying.
 
-Untuk membaca **seluruh** buku Project Gutenberg langsung di browser (termasuk judul non-kurasi), Bukku menyediakan proxy tipis bervalidasi ID numerik (`/api/epub/:id`):
+## Curating Static Web Books
 
-- **Lokal (`npm run dev` / `npm run preview`):** Aktif otomatis melalui middleware Vite di [`vite.config.ts`](./vite.config.ts).
-- **Produksi (Cloudflare Pages):** Siap pakai melalui [`functions/api/epub/[id].ts`](./functions/api/epub/%5Bid%5D.ts).
-- **Host statis lain:** Arahkan variabel `VITE_EPUB_PROXY_URL` ke endpoint proxy kustom Anda (lihat [`.env.example`](./.env.example)), atau set `VITE_ENABLE_WEB_PROXY=false` untuk menonaktifkannya.
+Add Project Gutenberg IDs (prefer authors whose works are widely in the public domain) to [`collection.config.json`](./collection.config.json), then run `npm run collection:build`. The script enforces polite request delays (≥ 2 seconds) in line with Project Gutenberg guidelines and updates `public/collection/catalog.json`.
 
-## Lisensi & Sumber Data
+## License & Attributions
 
-- Kode aplikasi: **MIT**
-- Mesin pembaca: [`foliate-js`](https://github.com/johnfactotum/foliate-js) (**MIT**)
-- Data & e-book: **Project Gutenberg**, **Gutendex (MIT)**, **Standard Ebooks (CC0)**, dan **Open Library**
+- Application code: **MIT**
+- Reader engine: [`foliate-js`](https://github.com/johnfactotum/foliate-js) (**MIT**)
+- Books & metadata: **Project Gutenberg**, **Gutendex (MIT)**, **Standard Ebooks (CC0)**, and **Open Library**
