@@ -1,0 +1,6 @@
+src/vendor/**
+dist/**
+android/**
+public/collection/**
+package-lock.json
+node_modules/**

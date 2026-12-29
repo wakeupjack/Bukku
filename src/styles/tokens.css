@@ -1,0 +1,343 @@
+/* Bukku v2 Design Tokens — Sphere / Bukku Editorial Monochrome (Figma Styleguide 1:2035) */
+:root {
+  /* Typography */
+  --font-heading: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Raw light & dark palette tokens */
+  --bukku-bg-light: #ffffff;
+  --bukku-bg-dark: #121212;
+
+  --bukku-surface-light: #ffffff;
+  --bukku-surface-dark: #1c1c1e;
+
+  --bukku-surface-subtle-light: #fafafa;
+  --bukku-surface-subtle-dark: #242426;
+
+  --bukku-surface-tint-light: #faf9fd;
+  --bukku-surface-tint-dark: #25232b;
+
+  --bukku-text-light: #121212;
+  --bukku-text-dark: #f5f5f5;
+
+  --bukku-text-muted-light: #a6a6a6;
+  --bukku-text-muted-dark: #8e8e93;
+
+  --bukku-text-secondary-light: #7a7a7a;
+  --bukku-text-secondary-dark: #a6a6a6;
+
+  --bukku-accent-light: #1e1e1e;
+  --bukku-accent-dark: #ffffff;
+
+  --bukku-accent-contrast-light: #ffffff;
+  --bukku-accent-contrast-dark: #121212;
+
+  --bukku-accent-soft-light: #faf9fd;
+  --bukku-accent-soft-dark: #2a2733;
+
+  --bukku-violet-light: #54408c;
+  --bukku-violet-dark: #a28ce0;
+
+  --bukku-violet-soft-light: #e5def8;
+  --bukku-violet-soft-dark: #2b2342;
+
+  --bukku-border-light: #e8e8e8;
+  --bukku-border-dark: #2c2c2e;
+
+  --bukku-divider-light: #f5f5f5;
+  --bukku-divider-dark: #222224;
+
+  --bukku-star-light: #f5be00;
+  --bukku-star-dark: #fbae05;
+
+  --bukku-danger-light: #ef5a56;
+  --bukku-danger-dark: #ff6b66;
+
+  --bukku-success-light: #2b6e44;
+  --bukku-success-dark: #6bc48c;
+
+  --bukku-tabbar-bg-light: #fafafa;
+  --bukku-tabbar-bg-dark: #18181a;
+
+  /* Figma Home (6244:3807) tokens */
+  --bukku-home-bg-light: #fafafa;
+  --bukku-home-bg-dark: #121212;
+
+  --bukku-search-pill-light: #e6e6e6;
+  --bukku-search-pill-dark: #242426;
+
+  --bukku-red-action-light: #e53935;
+  --bukku-red-action-dark: #ff6b66;
+
+  --bukku-amber-star: #ffc107;
+
+  --bukku-cat-gray-light: #e0e0e0;
+  --bukku-cat-gray-dark: #2a2a2e;
+
+  --bukku-scrollbar-thumb-light: #b8b8b8;
+  --bukku-scrollbar-thumb-dark: #5a5a5e;
+  --bukku-scrollbar-track-light: #f5f5f5;
+  --bukku-scrollbar-track-dark: #1c1c1e;
+
+  --bukku-web-max-width: 768px;
+  --bukku-desktop-stage-bg-light: #e9eaee;
+  --bukku-desktop-stage-bg-dark: #08080a;
+  --bukku-mobile-frame-shadow-light: 0 0 40px rgba(12, 12, 13, 0.14);
+  --bukku-mobile-frame-shadow-dark: 0 0 48px rgba(0, 0, 0, 0.6);
+
+  /* Default (light) fallbacks for browsers without light-dark() */
+  --bukku-bg: var(--bukku-bg-light);
+  --bukku-surface: var(--bukku-surface-light);
+  --bukku-surface-subtle: var(--bukku-surface-subtle-light);
+  --bukku-surface-tint: var(--bukku-surface-tint-light);
+  --bukku-text: var(--bukku-text-light);
+  --bukku-text-muted: var(--bukku-text-muted-light);
+  --bukku-text-secondary: var(--bukku-text-secondary-light);
+  --bukku-accent: var(--bukku-accent-light);
+  --bukku-accent-contrast: var(--bukku-accent-contrast-light);
+  --bukku-accent-soft: var(--bukku-accent-soft-light);
+  --bukku-violet: var(--bukku-violet-light);
+  --bukku-violet-soft: var(--bukku-violet-soft-light);
+  --bukku-border: var(--bukku-border-light);
+  --bukku-divider: var(--bukku-divider-light);
+  --bukku-star: var(--bukku-star-light);
+  --bukku-danger: var(--bukku-danger-light);
+  --bukku-success: var(--bukku-success-light);
+  --bukku-tabbar-bg: var(--bukku-tabbar-bg-light);
+  --bukku-home-bg: var(--bukku-home-bg-light);
+  --bukku-search-pill: var(--bukku-search-pill-light);
+  --bukku-red-action: var(--bukku-red-action-light);
+  --bukku-cat-gray: var(--bukku-cat-gray-light);
+  --bukku-scrollbar-thumb: var(--bukku-scrollbar-thumb-light);
+  --bukku-scrollbar-track: var(--bukku-scrollbar-track-light);
+  --bukku-desktop-stage-bg: var(--bukku-desktop-stage-bg-light);
+  --bukku-mobile-frame-shadow: var(--bukku-mobile-frame-shadow-light);
+
+  /* MANDATORY: Fallback for browsers without light-dark support */
+  @media (prefers-color-scheme: dark) {
+    --bukku-bg: var(--bukku-bg-dark);
+    --bukku-surface: var(--bukku-surface-dark);
+    --bukku-surface-subtle: var(--bukku-surface-subtle-dark);
+    --bukku-surface-tint: var(--bukku-surface-tint-dark);
+    --bukku-text: var(--bukku-text-dark);
+    --bukku-text-muted: var(--bukku-text-muted-dark);
+    --bukku-text-secondary: var(--bukku-text-secondary-dark);
+    --bukku-accent: var(--bukku-accent-dark);
+    --bukku-accent-contrast: var(--bukku-accent-contrast-dark);
+    --bukku-accent-soft: var(--bukku-accent-soft-dark);
+    --bukku-violet: var(--bukku-violet-dark);
+    --bukku-violet-soft: var(--bukku-violet-soft-dark);
+    --bukku-border: var(--bukku-border-dark);
+    --bukku-divider: var(--bukku-divider-dark);
+    --bukku-star: var(--bukku-star-dark);
+    --bukku-danger: var(--bukku-danger-dark);
+    --bukku-success: var(--bukku-success-dark);
+    --bukku-tabbar-bg: var(--bukku-tabbar-bg-dark);
+    --bukku-home-bg: var(--bukku-home-bg-dark);
+    --bukku-search-pill: var(--bukku-search-pill-dark);
+    --bukku-red-action: var(--bukku-red-action-dark);
+    --bukku-cat-gray: var(--bukku-cat-gray-dark);
+    --bukku-scrollbar-thumb: var(--bukku-scrollbar-thumb-dark);
+    --bukku-scrollbar-track: var(--bukku-scrollbar-track-dark);
+    --bukku-desktop-stage-bg: var(--bukku-desktop-stage-bg-dark);
+    --bukku-mobile-frame-shadow: var(--bukku-mobile-frame-shadow-dark);
+  }
+
+  /* Native CSS light-dark() automatic resolution */
+  @supports (color: light-dark(white, black)) {
+    --bukku-bg: light-dark(var(--bukku-bg-light), var(--bukku-bg-dark));
+    --bukku-surface: light-dark(var(--bukku-surface-light), var(--bukku-surface-dark));
+    --bukku-surface-subtle: light-dark(
+      var(--bukku-surface-subtle-light),
+      var(--bukku-surface-subtle-dark)
+    );
+    --bukku-surface-tint: light-dark(
+      var(--bukku-surface-tint-light),
+      var(--bukku-surface-tint-dark)
+    );
+    --bukku-text: light-dark(var(--bukku-text-light), var(--bukku-text-dark));
+    --bukku-text-muted: light-dark(var(--bukku-text-muted-light), var(--bukku-text-muted-dark));
+    --bukku-text-secondary: light-dark(
+      var(--bukku-text-secondary-light),
+      var(--bukku-text-secondary-dark)
+    );
+    --bukku-accent: light-dark(var(--bukku-accent-light), var(--bukku-accent-dark));
+    --bukku-accent-contrast: light-dark(
+      var(--bukku-accent-contrast-light),
+      var(--bukku-accent-contrast-dark)
+    );
+    --bukku-accent-soft: light-dark(var(--bukku-accent-soft-light), var(--bukku-accent-soft-dark));
+    --bukku-violet: light-dark(var(--bukku-violet-light), var(--bukku-violet-dark));
+    --bukku-violet-soft: light-dark(var(--bukku-violet-soft-light), var(--bukku-violet-soft-dark));
+    --bukku-border: light-dark(var(--bukku-border-light), var(--bukku-border-dark));
+    --bukku-divider: light-dark(var(--bukku-divider-light), var(--bukku-divider-dark));
+    --bukku-star: light-dark(var(--bukku-star-light), var(--bukku-star-dark));
+    --bukku-danger: light-dark(var(--bukku-danger-light), var(--bukku-danger-dark));
+    --bukku-success: light-dark(var(--bukku-success-light), var(--bukku-success-dark));
+    --bukku-tabbar-bg: light-dark(var(--bukku-tabbar-bg-light), var(--bukku-tabbar-bg-dark));
+    --bukku-home-bg: light-dark(var(--bukku-home-bg-light), var(--bukku-home-bg-dark));
+    --bukku-search-pill: light-dark(var(--bukku-search-pill-light), var(--bukku-search-pill-dark));
+    --bukku-red-action: light-dark(var(--bukku-red-action-light), var(--bukku-red-action-dark));
+    --bukku-cat-gray: light-dark(var(--bukku-cat-gray-light), var(--bukku-cat-gray-dark));
+    --bukku-scrollbar-thumb: light-dark(
+      var(--bukku-scrollbar-thumb-light),
+      var(--bukku-scrollbar-thumb-dark)
+    );
+    --bukku-scrollbar-track: light-dark(
+      var(--bukku-scrollbar-track-light),
+      var(--bukku-scrollbar-track-dark)
+    );
+    --bukku-desktop-stage-bg: light-dark(
+      var(--bukku-desktop-stage-bg-light),
+      var(--bukku-desktop-stage-bg-dark)
+    );
+  }
+
+  /* Viewport-wide color-scheme synchronized with <meta name="color-scheme"> */
+  color-scheme: light dark;
+  accent-color: var(--bukku-accent);
+  scrollbar-color: var(--bukku-scrollbar-thumb) var(--bukku-scrollbar-track);
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* Framework7 variable integration */
+  --f7-theme-color: #1e1e1e;
+  --f7-theme-color-rgb: 30, 30, 30;
+  --f7-theme-color-shade: #121212;
+  --f7-theme-color-tint: #383838;
+  --f7-font-family: var(--font-body);
+  --f7-page-bg-color: var(--bukku-bg);
+  --f7-bars-bg-color: var(--bukku-bg);
+  --f7-navbar-bg-color: var(--bukku-bg);
+  --f7-navbar-text-color: var(--bukku-text);
+  --f7-navbar-link-color: var(--bukku-text);
+  --f7-navbar-border-color: transparent;
+  --f7-navbar-height: 56px;
+  --f7-tabbar-bg-color: var(--bukku-tabbar-bg);
+  --f7-tabbar-link-active-color: var(--bukku-accent);
+  --f7-tabbar-link-inactive-color: var(--bukku-text-muted);
+  --f7-tabbar-border-color: transparent;
+  --f7-card-bg-color: var(--bukku-surface);
+  --f7-list-bg-color: var(--bukku-surface);
+
+  /* Spacing & Radius scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Fluid accessible typography (max <= 2.5x min for WCAG 1.4.4 zoom) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+  --text-xl: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
+  --text-2xl: clamp(1.375rem, 1.2rem + 1vw, 1.75rem);
+
+  --shadow-cover: 0 12px 24px -8px rgba(18, 18, 18, 0.18), 0 2px 6px rgba(18, 18, 18, 0.08);
+  --shadow-card: 0 2px 12px rgba(18, 18, 18, 0.05);
+}
+
+html.dark {
+  --f7-theme-color: #ffffff;
+  --f7-theme-color-rgb: 255, 255, 255;
+  --f7-theme-color-shade: #e8e8e8;
+  --f7-theme-color-tint: #ffffff;
+  --f7-page-bg-color: var(--bukku-bg-dark);
+  --f7-bars-bg-color: var(--bukku-bg-dark);
+  --f7-navbar-bg-color: var(--bukku-bg-dark);
+  --f7-navbar-text-color: var(--bukku-text-dark);
+  --f7-navbar-link-color: var(--bukku-text-dark);
+  --f7-tabbar-bg-color: var(--bukku-tabbar-bg-dark);
+  --f7-tabbar-link-active-color: #ffffff;
+  --f7-tabbar-link-inactive-color: var(--bukku-text-muted-dark);
+  --f7-card-bg-color: var(--bukku-surface-dark);
+  --f7-list-bg-color: var(--bukku-surface-dark);
+  --bukku-mobile-frame-shadow: var(--bukku-mobile-frame-shadow-dark);
+}
+
+/* Legacy scrollbar fallback only where scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  .bukku-shelf,
+  .bukku-chip-row,
+  .bukku-underline-tabs {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bukku-scrollbar-thumb);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bukku-scrollbar-track);
+  }
+}
+
+/* Visually hidden utility keeping skip links accessible on focus */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* High-contrast keyboard focus indicator */
+:where(a:any-link, button, input, select, [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 3px solid var(--bukku-violet);
+  outline-offset: 2px;
+}
+
+/* Keep programmatic screen-reader focus routing without drawing a box on headings */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Touch target sizing on coarse pointers */
+@media (pointer: coarse) {
+  .bukku-touch-target {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+/* Respect reduced motion across CSS transitions and View Transitions API */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-12-21T12:49:15.291Z",
+  "books": [
+    {
+      "id": "pg:1342",
+      "gutenbergId": 1342,
+      "title": "Pride and Prejudice",
+      "authors": [
+        {
+          "name": "Austen, Jane",
+          "birthYear": 1775,
+          "deathYear": 1817
+        }
+      ],
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Courtship -- Fiction",
+        "England -- Fiction",
+        "Love stories"
+      ],
+      "bookshelves": [
+        "Best Books Ever Listings",
+        "Harvard Classics"
+      ],
+      "summary": "Pride and Prejudice by Jane Austen follows spirited Elizabeth Bennet and proud Fitzwilliam Darcy as they navigate manners, family pressures, and misunderstandings in Regency England.",
+      "coverUrl": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+      "epubUrl": "https://www.gutenberg.org/cache/epub/1342/pg1342.epub",
+      "bundledEpubPath": "./collection/pg1342.epub",
+      "webReadUrl": "https://www.gutenberg.org/ebooks/1342",
+      "source": "gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1342",
+      "downloadCount": 0,
+      "copyright": false,
+      "isCurated": true
+    },
+    {
+      "id": "pg:11",
+      "gutenbergId": 11,
+      "title": "Alice's Adventures in Wonderland",
+      "authors": [
+        {
+          "name": "Carroll, Lewis",
+          "birthYear": 1832,
+          "deathYear": 1898
+        }
+      ],
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Fantasy fiction",
+        "Children's stories"
+      ],
+      "bookshelves": [
+        "Children's Literature"
+      ],
+      "summary": "Young Alice tumbles down a rabbit hole into a whimsical subterranean world populated by the White Rabbit, the Cheshire Cat, the Mad Hatter, and the Queen of Hearts.",
+      "coverUrl": "https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg",
+      "epubUrl": "https://www.gutenberg.org/cache/epub/11/pg11.epub",
+      "bundledEpubPath": "./collection/pg11.epub",
+      "webReadUrl": "https://www.gutenberg.org/ebooks/11",
+      "source": "gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/11",
+      "downloadCount": 0,
+      "copyright": false,
+      "isCurated": true
+    },
+    {
+      "id": "pg:1661",
+      "gutenbergId": 1661,
+      "title": "The Adventures of Sherlock Holmes",
+      "authors": [
+        {
+          "name": "Doyle, Arthur Conan",
+          "birthYear": 1859,
+          "deathYear": 1930
+        }
+      ],
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Detective and mystery stories",
+        "Holmes, Sherlock (Fictitious character) -- Fiction"
+      ],
+      "bookshelves": [
+        "Detective Fiction"
+      ],
+      "summary": "Twelve celebrated mystery stories narrated by Dr. John Watson, chronicling brilliant consulting detective Sherlock Holmes across Victorian London.",
+      "coverUrl": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
+      "epubUrl": "https://www.gutenberg.org/cache/epub/1661/pg1661.epub",
+      "bundledEpubPath": "./collection/pg1661.epub",
+      "webReadUrl": "https://www.gutenberg.org/ebooks/1661",
+      "source": "gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1661",
+      "downloadCount": 0,
+      "copyright": false,
+      "isCurated": true
+    },
+    {
+      "id": "pg:84",
+      "gutenbergId": 84,
+      "title": "Frankenstein; Or, The Modern Prometheus",
+      "authors": [
+        {
+          "name": "Shelley, Mary Wollstonecraft",
+          "birthYear": 1797,
+          "deathYear": 1851
+        }
+      ],
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Gothic fiction",
+        "Science fiction",
+        "Monsters -- Fiction"
+      ],
+      "bookshelves": [
+        "Gothic Fiction",
+        "Science Fiction"
+      ],
+      "summary": "Obsessed young scientist Victor Frankenstein brings a sentient creature to life, setting off a haunting tragedy of ambition, isolation, and moral responsibility.",
+      "coverUrl": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+      "epubUrl": "https://www.gutenberg.org/cache/epub/84/pg84.epub",
+      "bundledEpubPath": "./collection/pg84.epub",
+      "webReadUrl": "https://www.gutenberg.org/ebooks/84",
+      "source": "gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/84",
+      "downloadCount": 0,
+      "copyright": false,
+      "isCurated": true
+    },
+    {
+      "id": "pg:2680",
+      "gutenbergId": 2680,
+      "title": "Meditations",
+      "authors": [
+        {
+          "name": "Marcus Aurelius, Emperor of Rome",
+          "birthYear": 121,
+          "deathYear": 180
+        }
+      ],
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Ethics",
+        "Stoics",
+        "Philosophy"
+      ],
+      "bookshelves": [
+        "Philosophy",
+        "Harvard Classics"
+      ],
+      "summary": "Personal Stoic reflections written by Roman Emperor Marcus Aurelius on resilience, virtue, clarity of mind, and living in harmony with nature.",
+      "coverUrl": "https://www.gutenberg.org/cache/epub/2680/pg2680.cover.medium.jpg",
+      "epubUrl": "https://www.gutenberg.org/cache/epub/2680/pg2680.epub",
+      "bundledEpubPath": "./collection/pg2680.epub",
+      "webReadUrl": "https://www.gutenberg.org/ebooks/2680",
+      "source": "gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/2680",
+      "downloadCount": 0,
+      "copyright": false,
+      "isCurated": true
+    },
+    {
+      "id": "pg:174",
+      "gutenbergId": 174,
+      "title": "The Picture of Dorian Gray",
+      "authors": [
+        {
+          "name": "Wilde, Oscar",
+          "birthYear": 1854,
+          "deathYear": 1900
+        }
+      ],
+      "languages": [
+        "en"
+      ],
+      "subjects": [
+        "Gothic fiction",
+        "Portraits -- Fiction"
+      ],
+      "bookshelves": [
+        "Gothic Fiction"
+      ],
+      "summary": "Handsome Dorian Gray wishes his painted portrait would bear the marks of age and sin in his stead, descending into hedonism while remaining outwardly youthful.",
+      "coverUrl": "https://www.gutenberg.org/cache/epub/174/pg174.cover.medium.jpg",
+      "epubUrl": "https://www.gutenberg.org/cache/epub/174/pg174.epub",
+      "bundledEpubPath": "./collection/pg174.epub",
+      "webReadUrl": "https://www.gutenberg.org/ebooks/174",
+      "source": "gutenberg",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/174",
+      "downloadCount": 0,
+      "copyright": false,
+      "isCurated": true
+    }
+  ]
+}

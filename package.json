@@ -1,0 +1,49 @@
+{
+  "name": "bukku",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Bukku — Modern open-source public-domain e-book reader for Android & Web",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:android": "cross-env VITE_TARGET=android vite build && cap sync android",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write \"src/**/*.{ts,svelte,css,json}\"",
+    "collection:build": "node ./scripts/build-collection.mjs",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "dexie": "^4.0.10",
+    "framework7": "^9.4.0",
+    "framework7-icons": "^5.0.5",
+    "framework7-svelte": "^9.4.0",
+    "lucide-svelte": "^1.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.4",
+    "@types/node": "^24.0.0",
+    "cross-env": "^7.0.3",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.0",
+    "prettier-plugin-svelte": "^3.3.3",
+    "svelte": "^5.46.4",
+    "svelte-check": "^4.1.4",
+    "typescript": "^5.8.2",
+    "vite": "^8.0.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
